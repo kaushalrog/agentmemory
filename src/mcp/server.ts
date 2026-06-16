@@ -1241,6 +1241,44 @@ export function registerMcpEndpoints(
             };
           }
 
+          case "memory_system_stats": {
+            const result = await sdk.trigger({ function_id: "mem::system-stats", payload: {} });
+            return {
+              status_code: 200,
+              body: { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] },
+            };
+          }
+
+          case "memory_skill_extract": {
+            const sessionId = asNonEmptyString(args.sessionId);
+            if (!sessionId) return { status_code: 400, body: { error: "sessionId required" } };
+            const result = await sdk.trigger({ function_id: "mem::skill-extract", payload: { sessionId } });
+            return {
+              status_code: 200,
+              body: { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] },
+            };
+          }
+
+          case "memory_skill_list": {
+            const limit = asNumber(args.limit);
+            const result = await sdk.trigger({ function_id: "mem::skill-list", payload: { limit } });
+            return {
+              status_code: 200,
+              body: { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] },
+            };
+          }
+
+          case "memory_skill_match": {
+            const query = asNonEmptyString(args.query);
+            if (!query) return { status_code: 400, body: { error: "query required" } };
+            const limit = asNumber(args.limit);
+            const result = await sdk.trigger({ function_id: "mem::skill-match", payload: { query, limit } });
+            return {
+              status_code: 200,
+              body: { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] },
+            };
+          }
+
           default:
             return {
               status_code: 400,

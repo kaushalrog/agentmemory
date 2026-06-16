@@ -2754,4 +2754,46 @@ export function registerApiTriggers(
     return { status_code: 200, body: result };
   });
   sdk.registerTrigger({ type: "http", function_id: "api::insight-search", config: { api_path: "/agentmemory/insights/search", http_method: "POST" } });
+
+  sdk.registerFunction("api::system-stats", async (req: ApiRequest) => {
+    const denied = checkAuth(req, secret);
+    if (denied) return denied;
+    const result = await sdk.trigger({ function_id: "mem::system-stats", payload: {} });
+    return { status_code: 200, body: result };
+  });
+  sdk.registerTrigger({ type: "http", function_id: "api::system-stats", config: { api_path: "/agentmemory/system-stats", http_method: "GET" } });
+
+  sdk.registerFunction("api::skill-extract", async (req: ApiRequest) => {
+    const denied = checkAuth(req, secret);
+    if (denied) return denied;
+    const body = req.body as Record<string, unknown>;
+    if (!body?.sessionId || typeof body.sessionId !== "string") return { status_code: 400, body: { error: "sessionId is required" } };
+    const result = await sdk.trigger({ function_id: "mem::skill-extract", payload: { sessionId: body.sessionId } });
+    return { status_code: 200, body: result };
+  });
+  sdk.registerTrigger({ type: "http", function_id: "api::skill-extract", config: { api_path: "/agentmemory/skills/extract", http_method: "POST" } });
+
+  sdk.registerFunction("api::skill-list", async (req: ApiRequest) => {
+    const denied = checkAuth(req, secret);
+    if (denied) return denied;
+    const params = req.query_params || {};
+    const limit = parseOptionalPositiveInt(params.limit);
+    if (limit === null) return { status_code: 400, body: { error: "invalid numeric parameter: limit" } };
+    const result = await sdk.trigger({ function_id: "mem::skill-list", payload: { limit } });
+    return { status_code: 200, body: result };
+  });
+  sdk.registerTrigger({ type: "http", function_id: "api::skill-list", config: { api_path: "/agentmemory/skills", http_method: "GET" } });
+
+  sdk.registerFunction("api::skill-match", async (req: ApiRequest) => {
+    const denied = checkAuth(req, secret);
+    if (denied) return denied;
+    const body = req.body as Record<string, unknown>;
+    if (!body?.query || typeof body.query !== "string") return { status_code: 400, body: { error: "query is required" } };
+    const result = await sdk.trigger({ function_id: "mem::skill-match", payload: {
+      query: body.query,
+      limit: typeof body.limit === "number" ? body.limit : undefined,
+    } });
+    return { status_code: 200, body: result };
+  });
+  sdk.registerTrigger({ type: "http", function_id: "api::skill-match", config: { api_path: "/agentmemory/skills/search", http_method: "POST" } });
 }
