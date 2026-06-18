@@ -936,6 +936,47 @@ export const ESSENTIAL_TOOLS = new Set([
   "memory_reflect",
 ]);
 
+export const V090_TOOLS: McpToolDef[] = [
+  {
+    name: "memory_system_stats",
+    description: "Get comprehensive statistics about the memory system, including sessions, memories, skills, and actions.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "memory_skill_extract",
+    description: "Extract a reusable procedural skill from a completed session's observations and summary.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        sessionId: { type: "string", description: "ID of the completed session" },
+      },
+      required: ["sessionId"],
+    },
+  },
+  {
+    name: "memory_skill_list",
+    description: "List extracted procedural skills sorted by strength.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max results (default 50)" },
+      },
+    },
+  },
+  {
+    name: "memory_skill_match",
+    description: "Search extracted procedural skills by keyword or situation.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Search query" },
+        limit: { type: "number", description: "Max results (default 5)" },
+      },
+      required: ["query"],
+    },
+  },
+];
+
 export function getAllTools(): McpToolDef[] {
   return [
     ...CORE_TOOLS,
@@ -946,6 +987,7 @@ export function getAllTools(): McpToolDef[] {
     ...V070_TOOLS,
     ...V073_TOOLS,
     ...V010_SLOTS_TOOLS,
+    ...V090_TOOLS,
   ];
 }
 

@@ -483,10 +483,10 @@ describe("agentmemory connect — copilot-cli adapter (mock filesystem)", () => 
 });
 
 describe("agentmemory connect — stub adapters log + return stub", () => {
-  it("hermes adapter returns stub regardless of detect", async () => {
+  it("hermes adapter returns manual regardless of detect", async () => {
     const { adapter } = await import("../src/cli/connect/hermes.js");
     const result = await adapter.install({ dryRun: false, force: false });
-    expect(result.kind).toBe("stub");
+    expect(result.kind).toBe("manual");
   });
 
   it("openhuman adapter returns stub", async () => {

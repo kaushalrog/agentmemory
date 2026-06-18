@@ -82,6 +82,7 @@ import { registerObsidianExportFunction } from "./functions/obsidian-export.js";
 import { registerReflectFunctions } from "./functions/reflect.js";
 import { registerWorkingMemoryFunctions } from "./functions/working-memory.js";
 import { registerSkillExtractFunctions } from "./functions/skill-extract.js";
+import { registerStatsFunctions } from "./functions/stats.js";
 import { registerSlidingWindowFunction } from "./functions/sliding-window.js";
 import { registerQueryExpansionFunction } from "./functions/query-expansion.js";
 import { registerTemporalGraphFunctions } from "./functions/temporal-graph.js";
@@ -257,6 +258,7 @@ async function main() {
   registerAutoForgetFunction(sdk, kv);
   registerExportImportFunction(sdk, kv);
   registerEnrichFunction(sdk, kv);
+  registerStatsFunctions(sdk, kv);
 
   const claudeBridgeConfig = loadClaudeBridgeConfig();
   if (claudeBridgeConfig.enabled) {
